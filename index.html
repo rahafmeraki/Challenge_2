@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Magic Mode Challenge</title>
+    <style>
+        /* CSS: The Decoration (Lecture 6) */
+        body {
+            background-color: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: sans-serif;
+        }
+
+        .card {
+            background-color: white;
+            border: 3px solid #000;
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            width: 250px;
+            transition: all 0.5s ease; /* Smooth transition for the 'Magic' effect */
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .emoji {
+            font-size: 50px;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        button {
+            background-color: #000;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+
+        /* This class will be added by JavaScript */
+        .magic-on {
+            background-color: #FFD700; /* Gold/Yellow background */
+            border-color: #FF8C00;     /* Orange border */
+            transform: scale(1.1);     /* Makes it grow */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card" id="magicCard">
+        <span class="emoji" id="magicEmoji">⭐</span>
+        <h2 id="magicTitle">Magic Mode</h2>
+        <button onclick="activateMagic()">CLICK ME</button>
+    </div>
+
+    <script>
+        function activateMagic() {
+            // 1. Find the elements
+            const card = document.getElementById('magicCard');
+            const title = document.getElementById('magicTitle');
+            const emoji = document.getElementById('magicEmoji');
+
+            // 2. Change the appearance using the CSS class
+            card.classList.toggle('magic-on');
+
+            // 3. Change the text and emoji logic
+            if (card.classList.contains('magic-on')) {
+                title.innerText = "POWER ON!";
+                emoji.innerText = "🔥";
+            } else {
+                title.innerText = "Magic Mode";
+                emoji.innerText = "⭐";
+            }
+        }
+    </script>
+
+</body>
+</html>
